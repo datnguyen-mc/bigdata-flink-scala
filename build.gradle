@@ -1,6 +1,7 @@
 plugins {
     id 'scala'
     id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 repositories {
@@ -32,6 +33,21 @@ dependencies {
     implementation 'io.circe:circe-core_2.12:0.14.3'
     implementation 'io.circe:circe-generic_2.12:0.14.3'
     implementation 'io.circe:circe-parser_2.12:0.14.3'
+}
+
+
+shadowJar {
+    archiveBaseName.set('flink-job')
+    archiveVersion.set('1.0')
+    archiveClassifier.set('')
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'com.flinkbigdata.Main'
+        )
+    }
 }
 
 

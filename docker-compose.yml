@@ -27,7 +27,7 @@ services:
       - CLICKHOUSE_DB=default
 
   flink-jobmanager:
-    image: flink:1.17.1-scala_2.12
+    image: flink:1.19.3-scala_2.12
     ports:
       - "8081:8081"
     command: jobmanager
@@ -37,7 +37,7 @@ services:
         jobmanager.rpc.address: flink-jobmanager
 
   flink-taskmanager:
-    image: flink:1.17.1-scala_2.12
+    image: flink:1.19.3-scala_2.12
     depends_on:
       - flink-jobmanager
     command: taskmanager
