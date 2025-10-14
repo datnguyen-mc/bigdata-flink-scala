@@ -8,7 +8,7 @@ repositories {
 }
 
 ext {
-    flinkVersion = '1.17.1'
+    flinkVersion = '1.19.3'
     scalaBinaryVersion = '2.12'
 }
 
@@ -16,12 +16,16 @@ dependencies {
     implementation "org.apache.flink:flink-streaming-scala_${scalaBinaryVersion}:${flinkVersion}"
     implementation "org.apache.flink:flink-clients:${flinkVersion}"
 
+    // Kafka Source (new connector v3)
     implementation "org.apache.flink:flink-connector-kafka:3.1.0-1.17"
+
+    // Base connector class (fix RecordEmitter missing)
+    implementation "org.apache.flink:flink-connector-base:${flinkVersion}"
 
     implementation 'com.clickhouse:clickhouse-jdbc:0.5.0'
 
-	// Config & Logging
-	implementation "ch.qos.logback:logback-classic:1.5.6"
+    // Logging
+    implementation "org.apache.logging.log4j:log4j-slf4j2-impl:2.23.1"
 
     // Config & JSON
     implementation 'com.typesafe:config:1.4.3'
@@ -30,6 +34,11 @@ dependencies {
     implementation 'io.circe:circe-parser_2.12:0.14.3'
 }
 
+
 application {
-    mainClass = 'com.flinkbigdata.MainApp'
+    mainClass = 'com.flinkbigdata.Main'
+
+    applicationDefaultJvmArgs = [
+            "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+    ]
 }
